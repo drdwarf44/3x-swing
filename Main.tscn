@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjmxmlf3kdhyj"]
+
+[ext_resource type="PackedScene" uid="uid://ciam4v1jynei3" path="res://Meshes/Random/Levels/hell_plane.glb" id="1_blnd3"]
+[ext_resource type="PackedScene" uid="uid://4gkxkpoolg7k" path="res://Meshes/Random/Levels/hell_roof.glb" id="2_njr54"]
+[ext_resource type="PackedScene" uid="uid://epmfi6oxdc4d" path="res://Meshes/Random/Levels/hell_walls.glb" id="3_b0so3"]
+[ext_resource type="Script" uid="uid://cvfwxsvrox01e" path="res://LevelGenerator.gd" id="4_cm0pq"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="hell_plane" parent="Environment" instance=ExtResource("1_blnd3")]
+
+[node name="hell_roof" parent="Environment" instance=ExtResource("2_njr54")]
+
+[node name="hell_walls" parent="Environment" instance=ExtResource("3_b0so3")]
+visible = false
+
+[node name="BoulderContainer" type="Node3D" parent="."]
+
+[node name="Player" type="Node3D" parent="."]
+
+[node name="LevelGenerator" type="Node3D" parent="." node_paths=PackedStringArray("boulder_container")]
+script = ExtResource("4_cm0pq")
+boulder_container = NodePath("../BoulderContainer")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.999087, 0.0070073, -0.0421356, 0.0121461, 0.992336, -0.122969, 0.040951, -0.123369, -0.991516, -32.5475, 164.555, -298.827)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -499.026, 473.114, 298.583)

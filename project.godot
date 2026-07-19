@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="3x Swing"
+run/main_scene="uid://bjmxmlf3kdhyj"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
